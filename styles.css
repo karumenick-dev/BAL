@@ -276,7 +276,7 @@ body {
 
 .section-header {
   max-width: 760px;
-  margin: 0 auto 3rem;
+  margin: 0 auto 2rem;
 }
 
 .text-center {
@@ -403,125 +403,106 @@ body {
   color: var(--slate-200);
 }
 
-/* Curriculum Filters & Module Cards */
-.filter-bar {
-  display: flex;
+/* Curriculum Pill & Dropdown Menu */
+.module-dropdown {
+  position: relative;
+  display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
   margin-top: 1.75rem;
 }
 
-.filter-primary-row,
-.filter-stage-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-}
-
-.filter-pill {
-  background: var(--white);
-  border: 1px solid var(--slate-200);
-  color: var(--slate-800);
-  padding: 0.5rem 1rem;
+.modules-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--navy-900);
+  color: var(--white);
+  border: 1.5px solid var(--navy-900);
+  padding: 0.7rem 1.65rem;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: var(--shadow);
   transition: var(--transition);
 }
 
-.filter-pill-solo {
-  padding: 0.6rem 1.45rem;
-  font-size: 0.92rem;
+.modules-pill:hover,
+.modules-pill[aria-expanded="true"] {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+  color: var(--navy-950);
 }
 
-.filter-pill.active,
-.filter-pill:hover {
-  background: var(--navy-900);
-  color: var(--gold-500);
-  border-color: var(--navy-900);
+.dropdown-caret {
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
 }
 
-.modules-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
+.modules-pill[aria-expanded="true"] .dropdown-caret {
+  transform: rotate(180deg);
 }
 
-.modules-grid[hidden] {
+.dropdown-menu {
+  list-style: none;
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, 90vw);
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px -12px rgba(6, 16, 31, 0.25);
+  padding: 0.45rem;
+  z-index: 50;
+  text-align: left;
+}
+
+.dropdown-menu[hidden] {
   display: none;
 }
 
-.module-card {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 1.75rem;
-  box-shadow: var(--shadow);
-  border-top: 4px solid var(--navy-900);
+.dropdown-item-btn {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: var(--transition);
-}
-
-.module-card:hover {
-  transform: translateY(-4px);
-  border-top-color: var(--gold-500);
-}
-
-.module-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.75rem;
-}
-
-.module-badge {
-  background: var(--navy-900);
-  color: var(--gold-500);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.25rem 0.65rem;
-  border-radius: 4px;
-}
-
-.module-stage {
-  font-size: 0.75rem;
-  color: var(--slate-600);
-  font-weight: 600;
-}
-
-.module-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  color: var(--navy-900);
-  margin-bottom: 0.65rem;
-}
-
-.module-card p {
-  font-size: 0.93rem;
-  color: var(--slate-600);
-  margin-bottom: 1.25rem;
-}
-
-.module-link {
-  background: none;
+  align-items: baseline;
+  gap: 0.75rem;
+  background: transparent;
   border: none;
-  color: var(--navy-900);
-  font-weight: 700;
-  font-size: 0.88rem;
-  cursor: pointer;
-  padding: 0;
+  border-radius: 7px;
+  padding: 0.65rem 0.85rem;
   text-align: left;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--slate-800);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.module-link:hover {
-  color: var(--crimson-600);
+.dropdown-item-btn:hover,
+.dropdown-item-btn:focus-visible {
+  background: #fef9ec;
+  color: var(--navy-900);
+}
+
+.dropdown-mod-num {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  background: var(--gold-500);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.dropdown-mod-title {
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 /* Weekly Class Banner */
