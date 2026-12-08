@@ -1,0 +1,212 @@
+{
+  "mandates": [
+    {
+      "id": 1,
+      "title": "Our Burden",
+      "text": "To raise a generation of young leaders who are deeply rooted in God's Word, formed in character, and released to lead through responsibility and influence — not titles."
+    },
+    {
+      "id": 2,
+      "title": "Our Vision",
+      "text": "To see a generation of young leaders formed by Scripture, transformed in character, and released to influence their world through Christlike leadership."
+    },
+    {
+      "id": 3,
+      "title": "Our Mission",
+      "text": "To intentionally disciple young people through Scripture-centered teaching, leadership formation, and practical mentorship — raising leaders who live the Word and lead with responsibility, integrity, and influence."
+    },
+    {
+      "id": 4,
+      "title": "The Heart of BAL",
+      "text": "We want to see young people move from potential to preparation, from knowledge to practice, and from influence-seeking to responsibility-taking. Our goal is lasting formation: leaders whose private character supports their public influence."
+    }
+  ],
+  "coreValues": [
+    {
+      "num": "01",
+      "title": "The Authority of Scripture",
+      "desc": "The Word of God is the foundation of life and leadership. We look to Scripture for truth, direction, correction and wisdom."
+    },
+    {
+      "num": "02",
+      "title": "Christlike Character",
+      "desc": "Leadership is first who you are before what you do. We pursue humility, integrity, faithfulness, self-control and love."
+    },
+    {
+      "num": "03",
+      "title": "Responsibility Over Position",
+      "desc": "We raise leaders who act before they are recognized. We value ownership, initiative, dependability and faithful action."
+    },
+    {
+      "num": "04",
+      "title": "Intentional Growth",
+      "desc": "We pursue deliberate formation, not accidental maturity. We commit to learning, discipline, reflection and continual improvement."
+    },
+    {
+      "num": "05",
+      "title": "Servant Leadership",
+      "desc": "We lead by lifting others. We use our gifts and influence to serve, empower, encourage and help others grow."
+    },
+    {
+      "num": "06",
+      "title": "Accountability & Brotherhood/Sisterhood",
+      "desc": "We grow in community, not isolation. We practise honesty, mutual encouragement, correction, support and shared responsibility."
+    },
+    {
+      "num": "07",
+      "title": "Influence With Purpose",
+      "desc": "We raise leaders for life — family, campus, church and society. We use influence responsibly to make a meaningful and lasting difference."
+    }
+  ],
+  "objectives": [
+    {
+      "num": "01",
+      "title": "Raise Biblically Rooted Leaders",
+      "desc": "Ground leadership beliefs and decisions in the truth and wisdom of Scripture."
+    },
+    {
+      "num": "02",
+      "title": "Form Strong Inner Character",
+      "desc": "Develop integrity, humility, discipline, courage, faithfulness and emotional maturity."
+    },
+    {
+      "num": "03",
+      "title": "Develop Leadership Mindsets",
+      "desc": "Cultivate ownership, initiative, problem-solving, vision, teachability and a growth mindset."
+    },
+    {
+      "num": "04",
+      "title": "Provide Practical Leadership Training",
+      "desc": "Equip young people with skills they can practise in real-life situations and responsibilities."
+    },
+    {
+      "num": "05",
+      "title": "Build a Culture of Personal Responsibility",
+      "desc": "Encourage every member to take ownership of their choices, commitments, conduct and contribution."
+    },
+    {
+      "num": "06",
+      "title": "Create a Mentorship Pipeline",
+      "desc": "Connect emerging leaders with guidance, encouragement, accountability and opportunities to grow."
+    },
+    {
+      "num": "07",
+      "title": "Release Leaders into Real Influence",
+      "desc": "Prepare and empower leaders to serve and make a positive difference in their everyday spheres of influence."
+    }
+  ],
+  "methodology": [
+    {
+      "num": "01",
+      "title": "Scripture-Centred Teaching",
+      "desc": "Each subject begins with biblical principles and considers Scripture in its proper context."
+    },
+    {
+      "num": "02",
+      "title": "Learning from Sound Resources",
+      "desc": "We draw carefully from reputable books, leadership thinkers, psychology, communication studies and practical case studies, testing ideas against biblical truth."
+    },
+    {
+      "num": "03",
+      "title": "Discussion and Reflection",
+      "desc": "Participants ask questions, discuss real situations, examine attitudes and learn from one another."
+    },
+    {
+      "num": "04",
+      "title": "Practical Assignments",
+      "desc": "Every module includes exercises, personal application and opportunities to practise the skills being taught."
+    },
+    {
+      "num": "05",
+      "title": "Mentorship and Accountability",
+      "desc": "Participants receive guidance, feedback and encouragement as they apply what they learn."
+    },
+    {
+      "num": "06",
+      "title": "Responsibility and Service",
+      "desc": "Growth is demonstrated through faithful action, service and increasing responsibility — not simply attendance or titles."
+    }
+  ],
+  "modules": [
+    {
+      "number": "01",
+      "stage": "Biblical Foundation",
+      "title": "Biblical Foundations of Leadership",
+      "summary": "Understand leadership from God's perspective. Study stewardship, calling, servanthood, authority, responsibility and the example of Jesus.",
+      "scriptures": ["Mark 10:42-45", "Luke 16:10", "1 Timothy 4:12", "1 Peter 5:2-3"],
+      "outcome": "Participants develop a biblical definition of leadership and commit to leading through service and responsibility."
+    },
+    {
+      "number": "02",
+      "stage": "Personal Formation",
+      "title": "Personal Leadership & Character Formation",
+      "summary": "Lead yourself before seeking to lead others. Explore identity in Christ, integrity, discipline, habits, time stewardship, emotional maturity, humility and personal accountability.",
+      "scriptures": ["Proverbs 4:23", "Galatians 5:22-23", "1 Timothy 4:7-8"],
+      "outcome": "Participants build personal growth practices and a character-development plan."
+    },
+    {
+      "number": "03",
+      "stage": "Personal Formation",
+      "title": "Leadership Mindset & Responsibility",
+      "summary": "Develop ownership, initiative, decision-making, problem-solving, resilience, vision, teamwork and a growth mindset. Learn to move from excuses to solutions and from passivity to faithful action.",
+      "scriptures": ["Colossians 3:23", "Proverbs 22:29", "James 1:5"],
+      "outcome": "Participants identify a real responsibility and create an action plan to improve how they carry it."
+    },
+    {
+      "number": "04",
+      "stage": "Leadership & People Skills",
+      "title": "Communication & Public Speaking",
+      "summary": "Develop clear speaking, active listening, confidence, presentation, storytelling, writing, asking good questions, giving feedback and handling difficult conversations that are truthful, gracious and constructive.",
+      "scriptures": ["James 1:19", "Proverbs 15:1", "Colossians 4:6", "Ephesians 4:29"],
+      "outcome": "Participants deliver a short presentation, practise listening and lead a constructive conversation."
+    },
+    {
+      "number": "05",
+      "stage": "Leadership & People Skills",
+      "title": "People Skills, Relationships & Teamwork",
+      "summary": "Understand people, build trust, practise empathy, resolve conflict, collaborate, encourage others and work across differences. Learn the responsibilities of healthy friendship, brotherhood/sisterhood and community.",
+      "scriptures": ["Philippians 2:3-4", "Romans 12:10", "Ephesians 4:2-3"],
+      "outcome": "Participants practise teamwork, conflict resolution and supportive peer relationships."
+    },
+    {
+      "number": "06",
+      "stage": "Practical Influence",
+      "title": "Influence, Persuasion & Ethical Leadership",
+      "summary": "Understand how influence works and how to use it responsibly. Explore credibility, example, trust, service, persuasion, negotiation, social influence, digital influence and ethical boundaries — distinguishing influence from manipulation.",
+      "scriptures": ["Matthew 5:13-16", "1 Thessalonians 2:8", "1 Corinthians 10:31-33"],
+      "outcome": "Participants design a positive influence project that serves a real need."
+    },
+    {
+      "number": "07",
+      "stage": "Leadership & People Skills",
+      "title": "Levels & Stages of Leadership",
+      "summary": "Study leadership as a process of growing responsibility and trust. Explore positional authority, permission and relationships, production and results, developing people, and lasting influence as learning tools.",
+      "scriptures": ["Luke 22:26", "John 13:14-15", "2 Timothy 2:2"],
+      "outcome": "Participants assess their current responsibilities and plan how to serve, deliver and develop others."
+    },
+    {
+      "number": "08",
+      "stage": "Leadership & People Skills",
+      "title": "Psychology, Emotional Intelligence & Understanding People",
+      "summary": "Introduce sound, evidence-informed concepts in human behaviour, motivation, perception, habits, personality, emotions, learning, decision-making and group dynamics critically and ethically without replacing Scripture.",
+      "scriptures": ["Proverbs 20:5", "Romans 12:2", "Galatians 6:2"],
+      "outcome": "Participants improve self-awareness, empathy, emotional regulation and understanding of others."
+    },
+    {
+      "number": "09",
+      "stage": "Practical Influence",
+      "title": "Team Leadership, Project Management & Execution",
+      "summary": "Turn vision into action. Learn goal-setting, planning, delegation, meetings, time management, follow-through, basic project management, evaluation and responsible use of resources.",
+      "scriptures": ["Habakkuk 2:2", "Luke 14:28", "1 Corinthians 14:40"],
+      "outcome": "Participants plan and execute a small team project with clear roles and review."
+    },
+    {
+      "number": "10",
+      "stage": "Mentorship & Release",
+      "title": "Mentorship, Multiplication & Leadership Legacy",
+      "summary": "Learn to mentor, coach, give feedback, identify potential, equip others, build healthy teams and reproduce leadership. Explore succession, stewardship of influence and long-term service.",
+      "scriptures": ["2 Timothy 2:2", "Titus 2:6-8", "Ephesians 4:11-13"],
+      "outcome": "Each participant supports another person's growth and prepares to pass on what they have learned."
+    }
+  ]
+}

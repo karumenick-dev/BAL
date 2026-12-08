@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Becoming A Leader (BAL) | Formed by the Word. Released to Influence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <img src="assets/logo.png" alt="Becoming A Leader Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <span class="brand-title">Becoming A Leader</span>
+          <span class="brand-sub">FORMED BY THE WORD. <br>RELEASED TO INFLUENCE.</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#identity">Identity</a>
+        <a href="#values">Values & Objectives</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#weekly-class">Weekly Class</a>
+        <button class="btn btn-gold btn-sm" id="openJoinModalNav">JOIN CLASS</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Split-Gradient Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="hero-eyebrow">OUR IDENTITY • OUR CONVICTION • OUR MANDATE</p>
+      <h1 class="hero-title">Becoming A Leader</h1>
+      <p class="hero-subtitle">Formed by the Word. Released to Influence.</p>
+      <p class="hero-description">
+        Raising a generation of young leaders who live the Word, grow in character, and influence their world through Christlike leadership.
+      </p>
+      <div class="hero-actions">
+        <a href="#curriculum" class="btn btn-gold">Explore Curriculum</a>
+        <button class="btn btn-outline" id="openJoinModalHero">Join Monday 8:30 PM Class</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personal Statement & Mandate Grid -->
+  <section class="section section-light" id="identity">
+    <div class="container">
+      <div class="identity-grid">
+        <div class="statement-card">
+          <span class="section-tag">A PERSONAL STATEMENT</span>
+          <h2>Leadership Beyond Titles</h2>
+          <p>
+            I believe leadership is more than holding a position or being given a title. It is the daily choice to take responsibility, serve others, live with integrity, and use our influence for a purpose greater than ourselves. At Becoming A Leader, we are committed to helping young people become the kind of leaders whose lives are shaped by God's Word and whose influence reflects the character of Christ.
+          </p>
+          <p>
+            We are not simply preparing people to lead meetings or occupy offices. We are forming people to lead themselves well, serve faithfully, make wise decisions, and bring positive influence wherever God places them — in their families, campuses, churches, workplaces, and society.
+          </p>
+        </div>
+
+        <div class="mandate-stack" id="mandateContainer">
+          <!-- Injected dynamically via app.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Core Values & Objectives Explorer -->
+  <section class="section section-dark" id="values">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">CULTURE & DIRECTION</span>
+        <h2>Our Foundation & Intentional Action</h2>
+        <p class="section-lead">Explore the seven core values that shape our culture and the seven practical objectives that translate our vision into action.</p>
+
+        <div class="tab-controls" role="tablist">
+          <button class="tab-btn active" data-tab="values" role="tab">7 Core Values</button>
+          <button class="tab-btn" data-tab="objectives" role="tab">7 Practical Objectives</button>
+          <button class="tab-btn" data-tab="methodology" role="tab">How Training Works</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="pillarsContainer">
+        <!-- Injected dynamically via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 10-Module Curriculum -->
+  <section class="section section-light" id="curriculum">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">FORMATION CURRICULUM</span>
+        <h2>How We Train, Equip & Release Leaders</h2>
+        <p class="section-lead">
+          <strong>Development Pathway:</strong> Biblical Foundation → Personal Formation → Leadership Understanding & People Skills → Practical Influence → Mentorship & Release
+        </p>
+
+        <!-- Pathway Filter Pills -->
+        <div class="filter-bar" id="stageFilters">
+          <button class="filter-pill active" data-stage="All">All 10 Modules</button>
+          <button class="filter-pill" data-stage="Biblical Foundation">1. Biblical Foundation</button>
+          <button class="filter-pill" data-stage="Personal Formation">2. Personal Formation</button>
+          <button class="filter-pill" data-stage="Leadership & People Skills">3. Leadership & People</button>
+          <button class="filter-pill" data-stage="Practical Influence">4. Practical Influence</button>
+          <button class="filter-pill" data-stage="Mentorship & Release">5. Mentorship & Release</button>
+        </div>
+      </div>
+
+      <div class="modules-grid" id="modulesContainer">
+        <!-- Injected dynamically via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly Monday Class & Live Countdown -->
+  <section class="section section-navy-accent" id="weekly-class">
+    <div class="container class-banner">
+      <div class="class-info">
+        <span class="badge-crimson">WEEKLY LEADERSHIP CLASS</span>
+        <h2>Every Monday at 8:30 PM</h2>
+        <p>
+          Join us live on <strong>Google Meet</strong> — a dedicated space for Scripture-centered teaching, character formation, practical accountability, and growth.
+        </p>
+        <div class="countdown-box" id="countdownTimer">
+          Calculating next Monday session...
+        </div>
+      </div>
+      <div class="class-cta">
+        <button class="btn btn-gold btn-lg" id="openJoinModalBanner">Request Google Meet Link</button>
+        <span class="cta-note">Open to young leaders committed to growth & accountability</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3 class="footer-title">Becoming A Leader (BAL)</h3>
+        <p class="footer-tagline">Formed by the Word. Released to Influence.</p>
+      </div>
+      <p class="footer-copy">&copy; <span id="year"></span> Becoming A Leader. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Module Detail Modal -->
+  <div class="modal-backdrop" id="moduleModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeModuleModal" aria-label="Close modal">&times;</button>
+      <div id="moduleModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Join Class / Application Modal -->
+  <div class="modal-backdrop" id="joinModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeJoinModal" aria-label="Close modal">&times;</button>
+      <span class="section-tag">MONDAYS • 8:30 PM GOOGLE MEET</span>
+      <h3 class="modal-title">Join the BAL Leadership Class</h3>
+      <p class="modal-desc">Register your interest below to receive the weekly Google Meet link and module study notes.</p>
+      
+      <form id="joinForm" class="join-form">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" required placeholder="e.g., David Kamau" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="sphere">Primary Sphere of Influence</label>
+          <select id="sphere">
+            <option value="Campus / Student">Campus / Student</option>
+            <option value="Workplace / Career">Workplace / Career</option>
+            <option value="Church / Ministry">Church / Ministry</option>
+            <option value="Community / Entrepreneurship">Community / Entrepreneurship</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block">Confirm Registration</button>
+      </form>
+      <div id="joinSuccess" class="form-success" hidden>
+        <h4>Welcome to Becoming A Leader!</h4>
+        <p>Your registration is confirmed. We look forward to hosting you this Monday at 8:30 PM on Google Meet.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
