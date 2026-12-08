@@ -93,7 +93,7 @@
     </div>
   </section>
 
-  <!-- Interactive 10-Module Curriculum -->
+  <!-- Curriculum Dropdown Section -->
   <section class="section section-light" id="curriculum">
     <div class="container">
       <div class="section-header text-center">
@@ -103,23 +103,23 @@
           <strong>Development Pathway:</strong> Biblical Foundation → Personal Formation → Leadership Understanding &amp; People Skills → Practical Influence → Mentorship &amp; Release
         </p>
 
-        <!-- Pathway Filter Pills -->
-        <div class="filter-bar" id="stageFilters">
-          <div class="filter-primary-row">
-            <button class="filter-pill filter-pill-solo" data-stage="All" aria-expanded="false">All 10 Modules</button>
-          </div>
-          <div class="filter-stage-row">
-            <button class="filter-pill" data-stage="Biblical Foundation">1. Biblical Foundation</button>
-            <button class="filter-pill" data-stage="Personal Formation">2. Personal Formation</button>
-            <button class="filter-pill" data-stage="Leadership & People Skills">3. Leadership &amp; People</button>
-            <button class="filter-pill" data-stage="Practical Influence">4. Practical Influence</button>
-            <button class="filter-pill" data-stage="Mentorship & Release">5. Mentorship &amp; Release</button>
-          </div>
-        </div>
-      </div>
+        <!-- Single Pill + Dropdown Menu -->
+        <div class="module-dropdown" id="moduleDropdown">
+          <button
+            type="button"
+            class="modules-pill"
+            id="modulesDropdownBtn"
+            aria-expanded="false"
+            aria-controls="modulesDropdownMenu"
+          >
+            <span>All 10 Modules</span>
+            <span class="dropdown-caret" aria-hidden="true">▾</span>
+          </button>
 
-      <div class="modules-grid" id="modulesContainer" hidden>
-        <!-- Injected dynamically via app.js -->
+          <ul class="dropdown-menu" id="modulesDropdownMenu" role="menu" hidden>
+            <!-- Populated dynamically from db.json via app.js -->
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -174,7 +174,7 @@
       <form id="joinForm" class="join-form">
         <div class="form-group">
           <label for="fullName">Full Name</label>
-          <input type="text" id="fullName" required placeholder="e.g., David Kamau" />
+          <input type="text" id="fullName" required placeholder="e.g., Avery Theo" />
         </div>
         <div class="form-group">
           <label for="email">Email Address</label>
