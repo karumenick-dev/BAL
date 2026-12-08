@@ -2,6 +2,7 @@
 // 1. APPLICATION STATE
 // ==========================================
 let balData = null;
+let modulesExpanded = false;
 
 // ==========================================
 // 2. ASYNC DATA LOADER
@@ -14,10 +15,9 @@ async function loadDatabase() {
     }
     balData = await response.json();
 
-    // Render initial views once data arrives
+    // Render initial sections once data arrives (modules stay collapsed until clicked)
     renderMandates();
     renderPillars("values");
-    renderModules("All");
   } catch (error) {
     console.error("Failed to load db.json:", error);
     const fallbackMsg = `
@@ -26,7 +26,9 @@ async function loadDatabase() {
       </div>
     `;
     document.getElementById("mandateContainer").innerHTML = fallbackMsg;
-    document.getElementById("modulesContainer").innerHTML = fallbackMsg;
+    const modulesContainer = document.getElementById("modulesContainer");
+    modulesContainer.hidden = false;
+    modulesContainer.innerHTML = fallbackMsg;
   }
 }
 
@@ -74,6 +76,9 @@ function renderPillars(tabKey = "values") {
 function renderModules(stageFilter = "All") {
   if (!balData) return;
   const container = document.getElementById("modulesContainer");
+  container.hidden = !modulesExpanded;
+  if (!modulesExpanded) return;
+
   const filtered =
     stageFilter === "All"
       ? balData.modules
@@ -92,7 +97,7 @@ function renderModules(stageFilter = "All") {
           <p>${mod.summary}</p>
         </div>
         <button class="module-link" data-module="${mod.number}">
-          View Scriptures & Outcome &rarr;
+          View Scriptures &amp; Outcome &rarr;
         </button>
       </article>
     `
@@ -105,7 +110,7 @@ function renderModules(stageFilter = "All") {
 }
 
 // ==========================================
-// 4. INTERACTIVE MODALS & COUNTDOWN
+// 4. INTERACTIVE MODALS, COUNTDOWN & SCROLL SPY
 // ==========================================
 function openModuleModal(moduleNumber) {
   if (!balData) return;
@@ -183,7 +188,6 @@ function setupScrollSpy() {
       }
     },
     {
-      // Accounts for the sticky navbar (~76px) and triggers near the upper-middle viewport
       rootMargin: "-80px 0px -55% 0px",
       threshold: [0.1, 0.25, 0.5]
     }
@@ -191,12 +195,15 @@ function setupScrollSpy() {
 
   sections.forEach((section) => observer.observe(section));
 
-  // Clear active pill when scrolled back into the hero above the first section
-  window.addEventListener("scroll", () => {
-    if (window.scrollY < sections[0].offsetTop - 140) {
-      navLinks.forEach((link) => link.classList.remove("active"));
-    }
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (window.scrollY < sections[0].offsetTop - 140) {
+        navLinks.forEach((link) => link.classList.remove("active"));
+      }
+    },
+    { passive: true }
+  );
 }
 
 // ==========================================
@@ -208,6 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
   loadDatabase();
   updateMondayCountdown();
   setInterval(updateMondayCountdown, 60000);
+  setupScrollSpy();
 
   // Mobile Menu Toggle
   const mobileToggle = document.getElementById("mobileToggle");
@@ -223,12 +231,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Curriculum Stage Filtering
+  // Curriculum Stage Filtering & Collapsible 10 Modules Toggle
+  const soloBtn = document.querySelector('.filter-pill[data-stage="All"]');
+  const modulesContainer = document.getElementById("modulesContainer");
+
   document.querySelectorAll(".filter-pill").forEach((pill) => {
     pill.addEventListener("click", () => {
+      const stage = pill.dataset.stage;
+      const isAlreadyActive = pill.classList.contains("active");
+
+      if (stage === "All" && isAlreadyActive && modulesExpanded) {
+        modulesExpanded = false;
+        pill.classList.remove("active");
+        soloBtn.setAttribute("aria-expanded", "false");
+        modulesContainer.hidden = true;
+        return;
+      }
+
+      modulesExpanded = true;
+      soloBtn.setAttribute("aria-expanded", "true");
       document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
       pill.classList.add("active");
-      renderModules(pill.dataset.stage);
+      renderModules(stage);
     });
   });
 
