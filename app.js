@@ -262,8 +262,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   ["openJoinModalNav", "openJoinModalHero", "openJoinModalBanner"].forEach((id) => {
     document.getElementById(id).addEventListener("click", () => {
-      document.getElementById("joinForm").hidden = false;
-      document.getElementById("joinSuccess").hidden = true;
       joinModal.classList.add("open");
     });
   });
@@ -272,11 +270,5 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.addEventListener("click", (e) => {
       if (e.target === modal) modal.classList.remove("open");
     });
-  });
-
-  document.getElementById("joinForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    e.target.hidden = true;
-    document.getElementById("joinSuccess").hidden = false;
   });
 });
