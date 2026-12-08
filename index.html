@@ -163,37 +163,20 @@
     </div>
   </div>
 
-  <!-- Join Class / Application Modal -->
+  <!-- Join Class / Embedded Google Form Modal -->
   <div class="modal-backdrop" id="joinModal" aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true">
       <button class="modal-close" id="closeJoinModal" aria-label="Close modal">&times;</button>
       <span class="section-tag">MONDAYS • 8:30 PM GOOGLE MEET</span>
       <h3 class="modal-title">Join the BAL Leadership Class</h3>
-      <p class="modal-desc">Register your interest below to receive the weekly Google Meet link and module study notes.</p>
+      <p class="modal-desc">Complete the form below to register and view the Monday 8:30 PM Google Meet link upon submission.</p>
 
-      <form id="joinForm" class="join-form">
-        <div class="form-group">
-          <label for="fullName">Full Name</label>
-          <input type="text" id="fullName" required placeholder="e.g., Avery Theo" />
-        </div>
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" required placeholder="you@example.com" />
-        </div>
-        <div class="form-group">
-          <label for="sphere">Primary Sphere of Influence</label>
-          <select id="sphere">
-            <option value="Campus / Student">Campus / Student</option>
-            <option value="Workplace / Career">Workplace / Career</option>
-            <option value="Church / Ministry">Church / Ministry</option>
-            <option value="Community / Entrepreneurship">Community / Entrepreneurship</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-gold btn-block">Confirm Registration</button>
-      </form>
-      <div id="joinSuccess" class="form-success" hidden>
-        <h4>Welcome to Becoming A Leader!</h4>
-        <p>Your registration is confirmed. We look forward to hosting you this Monday at 8:30 PM on Google Meet.</p>
+      <div class="form-embed-wrap">
+        <iframe
+          src="YOUR_GOOGLE_FORM_EMBED_URL"
+          title="Becoming A Leader Registration Form"
+          loading="lazy"
+        ></iframe>
       </div>
     </div>
   </div>
