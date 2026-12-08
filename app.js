@@ -2,7 +2,6 @@
 // 1. APPLICATION STATE
 // ==========================================
 let balData = null;
-let modulesExpanded = false;
 
 // ==========================================
 // 2. ASYNC DATA LOADER
@@ -15,9 +14,9 @@ async function loadDatabase() {
     }
     balData = await response.json();
 
-    // Render initial sections once data arrives (modules stay collapsed until clicked)
     renderMandates();
     renderPillars("values");
+    renderModuleDropdown();
   } catch (error) {
     console.error("Failed to load db.json:", error);
     const fallbackMsg = `
@@ -26,9 +25,8 @@ async function loadDatabase() {
       </div>
     `;
     document.getElementById("mandateContainer").innerHTML = fallbackMsg;
-    const modulesContainer = document.getElementById("modulesContainer");
-    modulesContainer.hidden = false;
-    modulesContainer.innerHTML = fallbackMsg;
+    document.getElementById("modulesDropdownMenu").innerHTML =
+      `<li style="padding: 0.75rem; color: #991b1b; font-size: 0.85rem;">Unable to load modules.</li>`;
   }
 }
 
@@ -73,40 +71,40 @@ function renderPillars(tabKey = "values") {
     .join("");
 }
 
-function renderModules(stageFilter = "All") {
+function renderModuleDropdown() {
   if (!balData) return;
-  const container = document.getElementById("modulesContainer");
-  container.hidden = !modulesExpanded;
-  if (!modulesExpanded) return;
+  const menu = document.getElementById("modulesDropdownMenu");
 
-  const filtered =
-    stageFilter === "All"
-      ? balData.modules
-      : balData.modules.filter((mod) => mod.stage === stageFilter);
-
-  container.innerHTML = filtered
+  menu.innerHTML = balData.modules
     .map(
       (mod) => `
-      <article class="module-card">
-        <div>
-          <div class="module-meta">
-            <span class="module-badge">MODULE ${mod.number}</span>
-            <span class="module-stage">${mod.stage}</span>
-          </div>
-          <h3>${mod.title}</h3>
-          <p>${mod.summary}</p>
-        </div>
-        <button class="module-link" data-module="${mod.number}">
-          View Scriptures &amp; Outcome &rarr;
+      <li role="none">
+        <button type="button" class="dropdown-item-btn" role="menuitem" data-module="${mod.number}">
+          <span class="dropdown-mod-num">${mod.number}</span>
+          <span class="dropdown-mod-title">${mod.title}</span>
         </button>
-      </article>
+      </li>
     `
     )
     .join("");
 
-  container.querySelectorAll(".module-link").forEach((btn) => {
-    btn.addEventListener("click", () => openModuleModal(btn.dataset.module));
+  menu.querySelectorAll(".dropdown-item-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeModulesDropdown();
+      openModuleModal(btn.dataset.module);
+    });
   });
+}
+
+function setModulesDropdownOpen(isOpen) {
+  const btn = document.getElementById("modulesDropdownBtn");
+  const menu = document.getElementById("modulesDropdownMenu");
+  btn.setAttribute("aria-expanded", String(isOpen));
+  menu.hidden = !isOpen;
+}
+
+function closeModulesDropdown() {
+  setModulesDropdownOpen(false);
 }
 
 // ==========================================
@@ -231,29 +229,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Curriculum Stage Filtering & Collapsible 10 Modules Toggle
-  const soloBtn = document.querySelector('.filter-pill[data-stage="All"]');
-  const modulesContainer = document.getElementById("modulesContainer");
+  // All 10 Modules Dropdown Toggle & Outside Click Close
+  const dropdownBtn = document.getElementById("modulesDropdownBtn");
+  const dropdownWrapper = document.getElementById("moduleDropdown");
 
-  document.querySelectorAll(".filter-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const stage = pill.dataset.stage;
-      const isAlreadyActive = pill.classList.contains("active");
+  dropdownBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isExpanded = dropdownBtn.getAttribute("aria-expanded") === "true";
+    setModulesDropdownOpen(!isExpanded);
+  });
 
-      if (stage === "All" && isAlreadyActive && modulesExpanded) {
-        modulesExpanded = false;
-        pill.classList.remove("active");
-        soloBtn.setAttribute("aria-expanded", "false");
-        modulesContainer.hidden = true;
-        return;
-      }
+  document.addEventListener("click", (e) => {
+    if (!dropdownWrapper.contains(e.target)) {
+      closeModulesDropdown();
+    }
+  });
 
-      modulesExpanded = true;
-      soloBtn.setAttribute("aria-expanded", "true");
-      document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      renderModules(stage);
-    });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeModulesDropdown();
+      document.getElementById("moduleModal").classList.remove("open");
+      document.getElementById("joinModal").classList.remove("open");
+    }
   });
 
   // Modal Controls
