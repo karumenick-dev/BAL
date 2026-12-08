@@ -17,7 +17,7 @@
         <img src="assets/logo.png" alt="Becoming A Leader Logo" class="brand-logo" onerror="this.style.display='none'" />
         <div class="brand-text">
           <span class="brand-title">Becoming A Leader</span>
-          <span class="brand-sub">FORMED BY THE WORD. <br>RELEASED TO INFLUENCE.</span>
+          <span class="brand-sub">FORMED BY THE WORD. RELEASED TO INFLUENCE.</span>
         </div>
       </a>
 
@@ -25,7 +25,7 @@
 
       <nav class="nav-links" id="navLinks">
         <a href="#identity">Identity</a>
-        <a href="#values">Values & Objectives</a>
+        <a href="#values">Values &amp; Objectives</a>
         <a href="#curriculum">Curriculum</a>
         <a href="#weekly-class">Weekly Class</a>
         <button class="btn btn-gold btn-sm" id="openJoinModalNav">JOIN CLASS</button>
@@ -76,8 +76,8 @@
   <section class="section section-dark" id="values">
     <div class="container">
       <div class="section-header text-center">
-        <span class="section-tag">CULTURE & DIRECTION</span>
-        <h2>Our Foundation & Intentional Action</h2>
+        <span class="section-tag">CULTURE &amp; DIRECTION</span>
+        <h2>Our Foundation &amp; Intentional Action</h2>
         <p class="section-lead">Explore the seven core values that shape our culture and the seven practical objectives that translate our vision into action.</p>
 
         <div class="tab-controls" role="tablist">
@@ -98,23 +98,27 @@
     <div class="container">
       <div class="section-header text-center">
         <span class="section-tag">FORMATION CURRICULUM</span>
-        <h2>How We Train, Equip & Release Leaders</h2>
+        <h2>How We Train, Equip &amp; Release Leaders</h2>
         <p class="section-lead">
-          <strong>Development Pathway:</strong> Biblical Foundation → Personal Formation → Leadership Understanding & People Skills → Practical Influence → Mentorship & Release
+          <strong>Development Pathway:</strong> Biblical Foundation → Personal Formation → Leadership Understanding &amp; People Skills → Practical Influence → Mentorship &amp; Release
         </p>
 
         <!-- Pathway Filter Pills -->
         <div class="filter-bar" id="stageFilters">
-          <button class="filter-pill active" data-stage="All">All 10 Modules</button>
-          <button class="filter-pill" data-stage="Biblical Foundation">1. Biblical Foundation</button>
-          <button class="filter-pill" data-stage="Personal Formation">2. Personal Formation</button>
-          <button class="filter-pill" data-stage="Leadership & People Skills">3. Leadership & People</button>
-          <button class="filter-pill" data-stage="Practical Influence">4. Practical Influence</button>
-          <button class="filter-pill" data-stage="Mentorship & Release">5. Mentorship & Release</button>
+          <div class="filter-primary-row">
+            <button class="filter-pill filter-pill-solo" data-stage="All" aria-expanded="false">All 10 Modules</button>
+          </div>
+          <div class="filter-stage-row">
+            <button class="filter-pill" data-stage="Biblical Foundation">1. Biblical Foundation</button>
+            <button class="filter-pill" data-stage="Personal Formation">2. Personal Formation</button>
+            <button class="filter-pill" data-stage="Leadership & People Skills">3. Leadership &amp; People</button>
+            <button class="filter-pill" data-stage="Practical Influence">4. Practical Influence</button>
+            <button class="filter-pill" data-stage="Mentorship & Release">5. Mentorship &amp; Release</button>
+          </div>
         </div>
       </div>
 
-      <div class="modules-grid" id="modulesContainer">
+      <div class="modules-grid" id="modulesContainer" hidden>
         <!-- Injected dynamically via app.js -->
       </div>
     </div>
@@ -135,7 +139,7 @@
       </div>
       <div class="class-cta">
         <button class="btn btn-gold btn-lg" id="openJoinModalBanner">Request Google Meet Link</button>
-        <span class="cta-note">Open to young leaders committed to growth & accountability</span>
+        <span class="cta-note">Open to young leaders committed to growth &amp; accountability</span>
       </div>
     </div>
   </section>
@@ -166,7 +170,7 @@
       <span class="section-tag">MONDAYS • 8:30 PM GOOGLE MEET</span>
       <h3 class="modal-title">Join the BAL Leadership Class</h3>
       <p class="modal-desc">Register your interest below to receive the weekly Google Meet link and module study notes.</p>
-      
+
       <form id="joinForm" class="join-form">
         <div class="form-group">
           <label for="fullName">Full Name</label>
