@@ -181,6 +181,27 @@ body {
   color: var(--gold-500);
 }
 
+/* WhatsApp group button */
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #25d366;
+  color: #06251a;
+}
+
+.btn-whatsapp:hover,
+.btn-whatsapp:focus-visible {
+  background: #4ae287;
+  transform: translateY(-2px);
+}
+
+.icon-whatsapp {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+
 /* Hero Section */
 .hero {
   position: relative;
@@ -576,6 +597,20 @@ body {
 .footer-title {
   font-family: var(--font-serif);
   color: var(--white);
+}
+
+.footer-link {
+  color: var(--gold-400);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(243, 194, 79, 0.4);
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--gold-500);
+  border-bottom-color: var(--gold-500);
 }
 
 .footer-tagline {
