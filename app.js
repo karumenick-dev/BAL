@@ -204,18 +204,26 @@ function setupScrollSpy() {
   );
 }
 
-// Keep --nav-h in sync with the real (sticky) navbar height so anchor links
-// scroll sections to just below the navbar instead of underneath it.
-function trackNavbarHeight() {
-  const navbar = document.getElementById("navbar");
-  if (!navbar) return;
+// Keep --nav-h / --footer-h in sync with the real navbar and footer heights so
+// anchor links scroll sections to just below the sticky navbar instead of
+// underneath it (and so the last section can always scroll that far).
+function trackLayoutHeights() {
+  const items = [
+    ["--nav-h", document.getElementById("navbar")],
+    ["--footer-h", document.querySelector("footer")]
+  ].filter(([, el]) => el);
 
   const update = () =>
-    document.documentElement.style.setProperty("--nav-h", `${navbar.offsetHeight}px`);
+    items.forEach(([name, el]) =>
+      document.documentElement.style.setProperty(name, `${el.offsetHeight}px`)
+    );
 
   update();
   window.addEventListener("resize", update);
-  if ("ResizeObserver" in window) new ResizeObserver(update).observe(navbar);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(update);
+    items.forEach(([, el]) => observer.observe(el));
+  }
 }
 
 // ==========================================
@@ -228,7 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateMondayCountdown();
   setInterval(updateMondayCountdown, 60000);
   setupScrollSpy();
-  trackNavbarHeight();
+  trackLayoutHeights();
 
   // Mobile Menu Toggle
   const mobileToggle = document.getElementById("mobileToggle");
