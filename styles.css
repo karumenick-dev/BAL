@@ -220,7 +220,7 @@ body {
   min-height: 82vh;
   display: flex;
   align-items: center;
-  background: url('assets/hero-bg.jpg') center/cover no-repeat, var(--navy-900);
+  background: var(--navy-900);
   color: var(--white);
   overflow: hidden;
 }
