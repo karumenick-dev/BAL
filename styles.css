@@ -36,9 +36,12 @@ html {
   scroll-padding-top: calc(var(--nav-h, 7.3rem) - 3.5rem);
 }
 
-/* The Weekly Class section has less top padding (4rem) */
+/* Weekly Class is the last section, so the page can't scroll far enough to put
+   its top edge under the navbar (the previous section showed as a white strip).
+   Give it enough height to reach, and align its top edge with the navbar. */
 #weekly-class {
-  scroll-margin-top: 1rem;
+  scroll-margin-top: calc(3.5rem - 2px);
+  min-height: calc(100vh - var(--nav-h, 7.3rem) - var(--footer-h, 9rem) + 4px);
 }
 
 body {
