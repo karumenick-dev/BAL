@@ -204,6 +204,20 @@ function setupScrollSpy() {
   );
 }
 
+// Keep --nav-h in sync with the real (sticky) navbar height so anchor links
+// scroll sections to just below the navbar instead of underneath it.
+function trackNavbarHeight() {
+  const navbar = document.getElementById("navbar");
+  if (!navbar) return;
+
+  const update = () =>
+    document.documentElement.style.setProperty("--nav-h", `${navbar.offsetHeight}px`);
+
+  update();
+  window.addEventListener("resize", update);
+  if ("ResizeObserver" in window) new ResizeObserver(update).observe(navbar);
+}
+
 // ==========================================
 // 5. INITIALIZATION & EVENT LISTENERS
 // ==========================================
@@ -214,6 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateMondayCountdown();
   setInterval(updateMondayCountdown, 60000);
   setupScrollSpy();
+  trackNavbarHeight();
 
   // Mobile Menu Toggle
   const mobileToggle = document.getElementById("mobileToggle");
