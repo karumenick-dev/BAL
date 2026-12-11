@@ -31,6 +31,14 @@
 
 html {
   scroll-behavior: smooth;
+  /* Sections have ~5rem top padding, so stop the scroll that far above the
+     content: it lands just below the sticky navbar (--nav-h is set in app.js). */
+  scroll-padding-top: calc(var(--nav-h, 7.3rem) - 3.5rem);
+}
+
+/* The Weekly Class section has less top padding (4rem) */
+#weekly-class {
+  scroll-margin-top: 1rem;
 }
 
 body {
