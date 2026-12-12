@@ -241,6 +241,16 @@ document.addEventListener("DOMContentLoaded", () => {
   setupScrollSpy();
   trackLayoutHeights();
 
+  // Back to the Top pill (footer)
+  const backToTop = document.getElementById("backToTop");
+  if (backToTop) {
+    backToTop.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    });
+  }
+
   // Mobile Menu Toggle
   const mobileToggle = document.getElementById("mobileToggle");
   const navLinks = document.getElementById("navLinks");
