@@ -170,38 +170,41 @@ function setupScrollSpy() {
 
   const setActiveLink = (id) => {
     navLinks.forEach((link) => {
-      const isMatch = link.getAttribute("href") === `#${id}`;
-      link.classList.toggle("active", isMatch);
+      link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
     });
   };
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+  // Active section = the last one whose top edge has reached the bottom of the
+  // sticky navbar (or the last section once the page is scrolled to the end).
+  const update = () => {
+    const navbar = document.getElementById("navbar");
+    const line = (navbar ? navbar.getBoundingClientRect().bottom : 0) + 2;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
-      if (visible.length > 0) {
-        setActiveLink(visible[0].target.id);
-      }
-    },
-    {
-      rootMargin: "-80px 0px -55% 0px",
-      threshold: [0.1, 0.25, 0.5]
-    }
-  );
+    let current = null;
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= line) current = section;
+    });
+    if (atBottom) current = sections[sections.length - 1];
 
-  sections.forEach((section) => observer.observe(section));
+    setActiveLink(current ? current.id : "");
+  };
 
+  let ticking = false;
   window.addEventListener(
     "scroll",
     () => {
-      if (window.scrollY < sections[0].offsetTop - 140) {
-        navLinks.forEach((link) => link.classList.remove("active"));
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
     },
     { passive: true }
   );
+  window.addEventListener("resize", update);
+  update();
 }
 
 // Keep --nav-h / --footer-h in sync with the real navbar and footer heights so
