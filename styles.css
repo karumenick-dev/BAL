@@ -282,6 +282,15 @@ body {
   align-items: center;
 }
 
+/* These two sections change height when you interact with them (the modules
+   list opens, the tabs switch). Centred content would re-centre and shift, and
+   the browser would scroll the page to compensate, so keep their content
+   pinned to the top and let it grow downward only. */
+#values,
+#curriculum {
+  align-items: flex-start;
+}
+
 .section-light {
   background: var(--slate-50);
 }
