@@ -31,17 +31,8 @@
 
 html {
   scroll-behavior: smooth;
-  /* Sections have ~5rem top padding, so stop the scroll that far above the
-     content: it lands just below the sticky navbar (--nav-h is set in app.js). */
-  scroll-padding-top: calc(var(--nav-h, 7.3rem) - 3.5rem);
-}
-
-/* Weekly Class is the last section, so the page can't scroll far enough to put
-   its top edge under the navbar (the previous section showed as a white strip).
-   Give it enough height to reach, and align its top edge with the navbar. */
-#weekly-class {
-  scroll-margin-top: calc(3.5rem - 2px);
-  min-height: calc(100vh - var(--nav-h, 7.3rem) - var(--footer-h, 9rem) + 4px);
+  /* Each section's top edge stops exactly under the sticky navbar (--nav-h is set in app.js) */
+  scroll-padding-top: calc(var(--nav-h, 7.3rem) - 1px);
 }
 
 body {
@@ -284,6 +275,11 @@ body {
 /* Sections */
 .section {
   padding: 5rem 0;
+  /* Each section fills the space below the navbar, so the neighbouring
+     sections never show above or below it. Short sections are centred. */
+  min-height: calc(100vh - var(--nav-h, 7.3rem) + 2px);
+  display: flex;
+  align-items: center;
 }
 
 .section-light {
@@ -328,6 +324,101 @@ body {
 
 .section-dark .section-lead {
   color: var(--slate-200);
+}
+
+/* Founder & Vision */
+.section-white {
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.founder-card {
+  background: var(--navy-900);
+  color: var(--white);
+  padding: 2.25rem 2rem;
+  border-radius: var(--radius);
+  border-top: 4px solid var(--gold-500);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.founder-avatar {
+  width: 6.5rem;
+  height: 6.5rem;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold-400);
+  background: var(--navy-800);
+  border: 3px solid var(--gold-500);
+  box-shadow: 0 0 0 6px rgba(224, 168, 46, 0.15);
+}
+
+.founder-name {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+
+.founder-role {
+  color: var(--gold-400);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.founder-tags {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.founder-tags li {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--slate-200);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.founder-bio {
+  color: var(--slate-600);
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.founder-bio p:first-child {
+  color: var(--slate-800);
+  font-size: 1.15rem;
+}
+
+.founder-bio blockquote {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--gold-500);
+  background: var(--slate-50);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.55;
+  color: var(--navy-900);
 }
 
 /* Identity Grid */
@@ -478,10 +569,8 @@ body {
 
 .dropdown-menu {
   list-style: none;
-  position: absolute;
-  top: calc(100% + 0.55rem);
-  left: 50%;
-  transform: translateX(-50%);
+  position: static; /* expands inside the Curriculum section, never over the next one */
+  margin-top: 0.75rem;
   width: min(440px, 90vw);
   max-height: 360px;
   overflow-y: auto;
@@ -740,11 +829,8 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 860px) {
-  .identity-grid {
-    grid-template-columns: 1fr;
-  }
-
+/* Five menu pills + button need ~1080px, so use the hamburger menu below 1100px */
+@media (max-width: 1100px) {
   .mobile-toggle {
     display: block;
   }
@@ -763,6 +849,17 @@ body {
 
   .nav-links.active {
     display: flex;
+  }
+}
+
+@media (max-width: 860px) {
+  .identity-grid,
+  .founder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .founder-grid {
+    gap: 2rem;
   }
 
   .form-embed-wrap iframe {
