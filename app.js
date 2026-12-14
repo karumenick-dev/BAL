@@ -130,7 +130,23 @@ function openModuleModal(moduleNumber) {
     </div>
   `;
 
+  const idx = balData.modules.indexOf(mod);
+  const total = balData.modules.length;
+  currentModuleIndex = idx;
+  document.getElementById("moduleCount").textContent = `Module ${idx + 1} of ${total}`;
+  document.getElementById("modulePrev").disabled = idx === 0;
+  document.getElementById("moduleNext").disabled = idx === total - 1;
+  document.getElementById("moduleModal").querySelector(".modal-dialog").scrollTop = 0;
+
   document.getElementById("moduleModal").classList.add("open");
+}
+
+let currentModuleIndex = 0;
+
+function stepModule(dir) {
+  if (!balData) return;
+  const next = balData.modules[currentModuleIndex + dir];
+  if (next) openModuleModal(next.number);
 }
 
 function updateMondayCountdown() {
@@ -282,6 +298,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("keydown", (e) => {
+    if (document.getElementById("moduleModal").classList.contains("open")) {
+      if (e.key === "ArrowRight") stepModule(1);
+      if (e.key === "ArrowLeft") stepModule(-1);
+    }
     if (e.key === "Escape") {
       closeModulesDropdown();
       document.getElementById("moduleModal").classList.remove("open");
@@ -292,6 +312,24 @@ document.addEventListener("DOMContentLoaded", () => {
   // Modal Controls
   const moduleModal = document.getElementById("moduleModal");
   const joinModal = document.getElementById("joinModal");
+
+  document.getElementById("modulePrev").addEventListener("click", () => stepModule(-1));
+  document.getElementById("moduleNext").addEventListener("click", () => stepModule(1));
+
+  // Swipe left/right inside the module popup
+  let touchX = null, touchY = null;
+  const dialog = moduleModal.querySelector(".modal-dialog");
+  dialog.addEventListener("touchstart", (e) => {
+    touchX = e.changedTouches[0].clientX;
+    touchY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  dialog.addEventListener("touchend", (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = touchY = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) stepModule(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
   document.getElementById("closeModuleModal").addEventListener("click", () => moduleModal.classList.remove("open"));
   document.getElementById("closeJoinModal").addEventListener("click", () => joinModal.classList.remove("open"));
